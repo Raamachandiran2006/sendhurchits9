@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
@@ -18,7 +17,7 @@ import { format } from "date-fns";
 import { db, storage } from "@/lib/firebase";
 import { ref as storageRefFB, uploadBytes, getDownloadURL } from "firebase/storage";
 import { collection, addDoc, getDocs, query, where, serverTimestamp, Timestamp, runTransaction, doc, orderBy, getDoc } from "firebase/firestore";
-import type { Group, User, Admin, CollectionRecord, AuctionRecord } from "@/types";
+import type { Group, User, CollectionRecord, AuctionRecord } from "@/types";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -239,7 +238,7 @@ export function AdminRecordCollectionForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { loggedInEntity } = useAuth();
-  const admin = loggedInEntity as Admin | null;
+  const admin = loggedInEntity as User | null;
 
   const preselectedUserIdFromQuery = searchParams.get("userId");
   const preselectedUserFullnameFromQuery = searchParams.get("fullname");
